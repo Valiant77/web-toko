@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\LoginUserRequest;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+use Illuminate\Support\Facades\Hash;
+
+class UserController
+{
+    public function index(): View
+    {
+        $users = User::latest()->paginate(10);
+        
+        return view('users.index', compact('users'));
+    }
+
+    public function create(): View
+    {
+        return view('users.create');
+    }
+
+    public function register(): View
+    {
+        return view('entry', ['mode' => 'register']);
+    }
+
+    public function login(): View
+    {
+        return view('entry', ['mode' => 'login']);
+    }
+
+    public function authenticate(LoginUserRequest $request): RedirectResponse
+    {
+        $credentials = $request->only('username', 'password');
+
+        if (auth()->attempt($credentials)) {
+            return redirect()->intended('/')->with('success', 'Logged in successfully');
+
+        }
+
+        return redirect()->back()->with('error', 'Invalid credentials');    
+    }
+
+    public function store(StoreUserRequest $request): RedirectResponse
+    {
+        $user = User::create([
+            'username' => $request->username,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'email_verified_at' => now(),
+            //'profile_picture' => ???
+            'role' => 'merchant'
+        ]);
+
+        $user->merchant()->create([
+            'user_id' => $user->id,
+            'name' => "Belum Diisi",
+            'phone' => "080000000000",
+            'is_verified' => 'pending'
+        ]);
+
+        return redirect()->route('login')->with('success', 'User created successfully');
+    }
+
+    public function show(User $user): View
+    {
+        return view('users.show', compact('user'));
+    }
+
+    public function edit(User $user): View
+    {
+        return view('users.edit', compact('user'));
+    }
+
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
+    {
+        $data = [
+            'username' => $request->username,
+            'email' => $request->email
+        ];
+
+        if ($request->filled('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+        // if ($request->['profile_picture']) {
+        //     ???
+        // }
+
+        $user->update($data);
+
+        return redirect()->route('users.index')->with('success', 'User updated successfully');
+    }
+
+    public function destroy(User $user): View
+    {
+        $user->delete();
+
+        return redirect()->route('users.index')->with('success', 'User deleted successfully');
+    }
+}

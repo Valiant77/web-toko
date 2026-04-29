@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('name')->nullable();
             $table->string('phone')->nullable();
+            $table->enum('is_verified', ['pending', 'verified', 'rejected']);
             $table->timestamps();
         });
     }
