@@ -21,11 +21,6 @@ class UserController
 
     public function create(): View
     {
-        return view('users.create');
-    }
-
-    public function register(): View
-    {
         return view('entry', ['mode' => 'register']);
     }
 
@@ -39,7 +34,7 @@ class UserController
         $credentials = $request->only('username', 'password');
 
         if (auth()->attempt($credentials)) {
-            return redirect()->intended('/')->with('success', 'Logged in successfully');
+            return redirect()->intended('/dashboard')->with('success', 'Logged in successfully');
 
         }
 

@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Merchant;
+use App\Models\Stall;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -16,14 +18,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory(1)->create();
-
         User::factory()->create([
             'username' => 'admin-webtoko',
             'email' => 'admin@webtoko.com',
             'email_verified_at' => now(),
             'role' => 'admin',
-            'password' => Hash::('adminis123')
+            'password' => Hash::make('adminis123')
         ]);
     }
 }

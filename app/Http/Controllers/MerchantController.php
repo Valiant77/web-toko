@@ -12,7 +12,12 @@ class MerchantController
      */
     public function index()
     {
-        //
+        $merchant = auth()->user()->merchant->with('stall')->first();
+
+        return view('dashboard.merchant', [
+            'merchant' => $merchant,
+            'stall' => $merchant->stall
+        ]);
     }
 
     /**
