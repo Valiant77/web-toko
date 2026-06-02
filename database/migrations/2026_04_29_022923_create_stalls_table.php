@@ -16,7 +16,8 @@ return new class extends Migration
             $table->foreignId('merchant_id')->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->string('address');
-            $table->enum('status', ['pending', 'inactive', 'active', 'suspended']);
+            $table->enum('status', ['pending', 'active', 'suspended'])->default('pending');
+            $table->boolean('is_verified')->default(false);
             $table->timestamps();
         });
     }

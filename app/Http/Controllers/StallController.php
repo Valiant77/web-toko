@@ -20,7 +20,7 @@ class StallController
      */
     public function create()
     {
-        return view('stall.form');
+        return view('merchant.register');
     }
 
     /**
@@ -32,9 +32,8 @@ class StallController
             'merchant_id' => auth()->user()->merchant->id,
             'name' => $request->name,
             'address' => $request->address,
-            'status' => 'pending'
         ]);
-        return redirect()->intended('dashboard')->with('success', 'User created successfully');
+        return redirect()->intended('dashboard')->with('success', 'Stall created successfully');
     }
 
     /**
@@ -50,7 +49,9 @@ class StallController
      */
     public function edit(Stall $stall)
     {
-        //
+        return view('merchant.stall', [
+            'stall' => auth()->user()->merchant->with('stall')->first()->stall,
+        ]);
     }
 
     /**
@@ -58,7 +59,14 @@ class StallController
      */
     public function update(Request $request, Stall $stall)
     {
-        //
+        $data = [
+            'name' => $request->name,
+            'address' => $request->address
+        ];
+
+        $stall->update($data);
+
+        return redirect()->route('merchant')->with('success', 'Stall updated successfully');
     }
 
     /**

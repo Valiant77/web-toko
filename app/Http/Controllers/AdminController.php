@@ -16,12 +16,22 @@ class AdminController
         //     'merchantCount' => Merchant::count(),
         //     'latestMerchants' => $latestMerchants
         // ]);
-    
-        return view('dashboard.admin', [
+
+        return view('admin.dashboard', [
             'merchantCount' => Merchant::count(),
             'stallCount' => Stall::count(),
+            'merchants' => Merchant::get(),
+            'stalls' => Stall::with('merchant')->get(),
             'latestMerchants' => $latestMerchants,
             'latestStalls' => $latestStalls
+        ]);
+    }
+
+    public function merchants()
+    {
+        $merchants = Merchant::with('user')->get();
+        return view('admin.merchants', [
+            'merchants' => $merchants,
         ]);
     }
 }

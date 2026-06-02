@@ -19,7 +19,7 @@
                 <input type="password" name="password" placeholder="Password" required>
                 <button type="submit">Login</button>
             </form>
-            <p>Belum ounya akun? <a href="{{ route('user.create') }}">Daftarkan akunmu</a></p>
+            <p>Belum punya akun? <a href="{{ route('user.create') }}">Daftarkan akunmu</a></p>
         @elseif ($mode === 'register')
             <form action="{{ route('user.store') }}" method="POST">
                 @csrf

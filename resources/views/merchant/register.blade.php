@@ -4,7 +4,7 @@
         <title>Daftarkan Tokomu</title>
     </head>
     <body>
-        <form action="{{ route('stall.register') }}" method="POST">
+        <form action="{{ route('merchant.stall.store') }}" method="POST">
             @csrf
             <input type="text" name="name" placeholder="Nama" required>
             <input type="text" name="address" placeholder="Alamat" required>

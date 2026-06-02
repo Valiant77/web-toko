@@ -6,9 +6,11 @@ use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Requests\LoginUserRequest;
 use App\Models\User;
+use App\Models\Merchant;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class UserController
 {
@@ -41,23 +43,26 @@ class UserController
         return redirect()->back()->with('error', 'Invalid credentials');    
     }
 
+    public function logout(): View
+    {
+        return view('entry', ['mode' => 'login']);
+    }
+
     public function store(StoreUserRequest $request): RedirectResponse
     {
-        $user = User::create([
-            'username' => $request->username,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'email_verified_at' => now(),
-            //'profile_picture' => ???
-            'role' => 'merchant'
-        ]);
+        DB::transaction(function () use ($request) {
+            $user = User::create([
+                'username' => $request->username,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'email_verified_at' => now(),
+                'role' => 'merchant'
+            ]);
 
-        $user->merchant()->create([
-            'user_id' => $user->id,
-            'name' => "Belum Diisi",
-            'phone' => "080000000000",
-            'is_verified' => 'pending'
-        ]);
+            Merchant::create([
+                'user_id' => $user->id
+            ]);
+        });
 
         return redirect()->route('login')->with('success', 'User created successfully');
     }

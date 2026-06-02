@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Merchant;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MerchantController
 {
@@ -12,36 +13,23 @@ class MerchantController
      */
     public function index()
     {
-        $merchant = auth()->user()->merchant->with('stall')->first();
+        $merchant = auth()->user()->merchant;
 
-        return view('dashboard.merchant', [
-            'merchant' => $merchant,
+        return view('merchant.dashboard', [
+            'name' => $merchant->name,
             'stall' => $merchant->stall
         ]);
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
      * Display the specified resource.
      */
-    public function show(Merchant $merchant)
+    public function profile(Merchant $merchant)
     {
-        //
+        return view('merchant.profile', [
+            'user' => auth()->user(),
+            'merchant' => auth()->user()->merchant,
+        ]);
     }
 
     /**
@@ -49,7 +37,11 @@ class MerchantController
      */
     public function edit(Merchant $merchant)
     {
-        //
+        return view('merchant.form', [
+            'user' => auth()->user(),
+            'merchant' => auth()->user()->merchant,
+            'formType' => 'merchant'
+        ]);
     }
 
     /**
@@ -57,7 +49,21 @@ class MerchantController
      */
     public function update(Request $request, Merchant $merchant)
     {
-        //
+        $user = auth()->user();
+        $merchant = $user->merchant;
+
+        DB::transaction(function () use ($request, $user, $merchant) {
+            $user->update([
+                'username' => $request->username,
+                'email' => $request->email
+            ]);
+            $merchant->update([
+                'name' => $request->name,
+                'phone' => $request->phone
+            ]);
+        });
+
+        return redirect()->route('merchant')->with('Merchant data updated successfully');
     }
 
     /**

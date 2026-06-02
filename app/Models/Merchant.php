@@ -9,16 +9,11 @@ use App\Models\Stall;
 class Merchant extends Model
 {
     protected $fillable = [
+        'user_id',
         'name',
-        'phone'
+        'phone',
+        'is_verified'
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'is_verified'
-        ];
-    }
 
     public function user()
     {
