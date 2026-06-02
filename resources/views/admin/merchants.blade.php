@@ -10,9 +10,9 @@
         </tr>
     </thead>
     <tbody>
-        @foreach ($merchants as $m)
+        @forelse ($merchants as $m)
         <tr>
-            <td>1</td>
+            <td>{{ $loop->iteration }}</td>
             <td>{{ $m->name }}</td>
             <td>{{ $m->phone }}</td>
             <td>{{ $m->status === 'active' ? 'Aktif' : 'Ditangguhkan' }}</td>
@@ -26,6 +26,10 @@
                 @endif
             </div></td>
         </tr>
+        @empty
+            <tr>
+                <td colspan='5'>Belum ada mitra!</td>
+            </tr>
         @endforeach
     </tbody>
 </table>
