@@ -27,6 +27,8 @@ Route::prefix('dashboard')->middleware('auth')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('admin');
 
         Route::get('/merchants', [AdminController::class, 'merchants'])->name('admin.merchants');
+        Route::put('/merchants/{merchant}', [AdminController::class, 'updateMerchant'])->name('admin.merchants.update');
+        Route::delete('/merchants/{merchant}', [AdminController::class, 'deleteMerchant'])->name('admin.merchants.delete');
     });
     Route::prefix('merchant')->middleware('role:merchant')->group(function () {
         Route::get('/', [MerchantController::class, 'index'])->name('merchant');
@@ -56,7 +58,5 @@ Route::prefix('dashboard')->middleware('auth')->group(function () {
     });
 });
 
-Route::get('/', function () {
-    return view('entry');
-});
+Route::redirect('/', '/entry/login');
 

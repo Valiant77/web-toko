@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Merchant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class MerchantController
 {
@@ -26,6 +27,7 @@ class MerchantController
      */
     public function profile(Merchant $merchant)
     {
+        $user = auth()->user();
         return view('merchant.profile', [
             'user' => auth()->user(),
             'merchant' => auth()->user()->merchant,
@@ -47,23 +49,31 @@ class MerchantController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Merchant $merchant)
+    public function update(Request $request)
     {
         $user = auth()->user();
         $merchant = $user->merchant;
 
         DB::transaction(function () use ($request, $user, $merchant) {
-            $user->update([
+            $userData = [
                 'username' => $request->username,
                 'email' => $request->email
-            ]);
+            ];
             $merchant->update([
                 'name' => $request->name,
                 'phone' => $request->phone
             ]);
+
+            if ($request->hasFile('profile_picture')) {
+                if ($user->profile_picture) {
+                    Storage::disk('public')->delete($user->profile_picture);
+                }
+                $userData['profile_picture'] = $request->file('profile_picture')->store('profile_picture', 'public');
+            }
+            $user->update($userData);
         });
 
-        return redirect()->route('merchant')->with('Merchant data updated successfully');
+        return redirect()->route('merchant')->with('success', 'Merchant data updated successfully');
     }
 
     /**

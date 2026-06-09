@@ -13,7 +13,7 @@ class TransactionController
     public function index()
     {
         $stall = auth()->user()->merchant->stall;
-        $transactions = $stall->transactions()->where('status', ['paid', 'cancelled'])->latest()->get();
+        $transactions = $stall->transactions()->with('items.product')->whereIn('status', ['paid', 'cancelled'])->latest()->get();
         //get all transaction just from merchant's stall AND not pending
 
         return view('merchant.history', compact('transactions'));

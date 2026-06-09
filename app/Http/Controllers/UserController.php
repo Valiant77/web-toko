@@ -7,10 +7,13 @@ use App\Http\Requests\UpdateUserRequest;
 use App\Http\Requests\LoginUserRequest;
 use App\Models\User;
 use App\Models\Merchant;
+
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class UserController
 {
@@ -43,8 +46,11 @@ class UserController
         return redirect()->back()->with('error', 'Invalid credentials');    
     }
 
-    public function logout(): View
+    public function logout(Request $request): View
     {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return view('entry', ['mode' => 'login']);
     }
 

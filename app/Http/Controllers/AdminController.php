@@ -34,4 +34,13 @@ class AdminController
             'merchants' => $merchants,
         ]);
     }
+    public function updateMerchant(Request $request, Merchant $merchant)
+    {
+        $merchant->update($request->status);
+    }
+    public function deleteMerchant(Merchant $merchant)
+    {
+        $merchant->delete();
+        return redirect()->route('admin.merchants')->with('success', 'merchant deleted successfully');
+    }
 }

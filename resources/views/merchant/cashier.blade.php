@@ -15,22 +15,46 @@
     @endforeach
 </div>
 <div style="flex: 1;">
-    <h2>Cart</h2>
     @php
         $subtotal = 0;
     @endphp
-    @foreach ($cart as $productId => $qty)
-        @php
-            $product = $products->find($productId);
-            $lineTotal = $product->price * $qty;
-            $subtotal += $lineTotal;
-        @endphp
 
-        <div>
-            {{ $product->name }} x {{ $qty }} = {{ $lineTotal }}
-        </div>
-    @endforeach
-    <p>Subtotal: {{ $subtotal }}</p>
+    <table border="1" width="30%">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Produk</th>
+                <th>Harga Satuan</th>
+                <th>Jumlah</th>
+                <th>Total</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($cart as $productId => $qty)
+                @php
+                    $product = $products->find($productId);
+                    $lineTotal = $product->price * $qty;
+                    $subtotal += $lineTotal;
+                @endphp
+
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $product->name }}</td>
+                    <td>{{ $product->price }}</td>
+                    <td>
+                        <button>-</button>
+                        {{ $qty }}
+                        <button>+</button>
+                    </td>
+                    <td>Rp{{ $lineTotal }}</td>
+                    <td><button>Hapus</button></td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+    <h3>Subtotal: Rp{{ $subtotal }}</h3>
     <form method="POST" action="{{ route('merchant.cart.checkout', $transaction) }}">
         @csrf
         <button type="submit">Checkout</button>
