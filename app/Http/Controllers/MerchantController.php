@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Merchant;
+use App\Models\Transaction;
+use App\Models\TransactionItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -15,10 +17,45 @@ class MerchantController
     public function index()
     {
         $merchant = auth()->user()->merchant;
+        if (!$merchant->stall) {
+            return view('merchant.dashboard', ['merchant' => $merchant]);
+        }
+        
+        $dailyTransactions = Transaction::where('stall_id', $merchant->stall->id)
+        ->where('status', 'paid')
+        ->whereDate('updated_at', today())
+        ->get();
+        $weeklyTransactions = Transaction::where('stall_id', $merchant->stall->id)
+        ->where('status', 'paid')
+        ->whereBetween('updated_at', [now()->startOfWeek(), now()->endOfWeek()])
+        ->get();
+        $productSales = TransactionItem::select('product_id', DB::raw('SUM(quantity) as total_sold'))
+        ->join('transactions', 'transaction_items.transaction_id', '=', 'transactions.id')
+        ->where('transactions.stall_id', $merchant->stall->id)
+        ->where('transactions.status', 'paid')
+        ->groupBy('product_id')
+        ->with('product')
+        ->get();
+
+        $revenueByDay = $weeklyTransactions->groupBy(function ($transaction) {
+            return $transaction->updated_at->format('D');
+        });
+        $revenueData = $revenueByDay->map(function ($transactions) {
+            return $transactions->sum('total');
+        })->values();
 
         return view('merchant.dashboard', [
-            'name' => $merchant->name,
-            'stall' => $merchant->stall
+            'merchant' => $merchant,
+            'dailyTransactions' => $dailyTransactions,
+            'weeklyTransactions' => $weeklyTransactions,    
+            'productChartData' => [
+                'labels' => $productSales->pluck('product.name'),
+                'data' => $productSales->pluck('total_sold')
+            ],
+            'revenueChartData' => [
+                'labels' => $revenueByDay->keys()->values(),
+                'data' => $revenueData
+            ]
         ]);
     }
 

@@ -1,0 +1,67 @@
+/* Topbar */
+.topbar{
+    width: 95vw;
+    margin:0 auto 25px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.greeting h1{
+    font-size:2rem;
+    margin-bottom:5px;
+    color: #00263d;
+}
+.greeting p{
+    color:#00263d;
+}
+
+.profile-menu{
+    position:relative;
+}
+.profile-btn{
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+.profile-btn img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.dropdown-menu{
+    position:absolute;
+    top:60px;
+    right:0;
+    width:220px;
+    background:#e8e8e8;
+    border-radius:12px;
+    padding:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+    z-index:1000;
+}
+.dropdown-menu.show{
+    display:block;
+}
+.dropdown-menu a,
+.dropdown-menu button{
+    display:block;
+    width:100%;
+    padding:12px;
+    text-align:left;
+    background:none;
+    border:none;
+    color:#00263d;
+    text-decoration:none;
+    cursor:pointer;
+    border-radius:8px;
+}
+.dropdown-menu a:hover,
+.dropdown-menu button:hover{
+    background:rgba(37, 37, 37, 0.25);
+}
+[x-cloak]{
+    display:none !important;
+}

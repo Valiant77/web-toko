@@ -11,12 +11,20 @@ class ProductController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $products = auth()->user()->merchant->stall->products()->get();
-        return view('merchant.products.index', [
-            'products' => $products
-        ]);
+        $merchant = auth()->user()->merchant;
+        $query = $merchant->stall->products();
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        $sort = $request->get('sort', 'created_at');
+        $direction = $request->get('direction', 'desc');
+        $query->orderBy($sort, $direction);
+        $products = $query->paginate(5);
+
+        return view('merchant.products', compact('merchant', 'products'));
     }
 
     /**
@@ -24,7 +32,7 @@ class ProductController
      */
     public function create()
     {
-        return view('merchant.products.detail', [
+        return view('merchant.products.form', [
             'formType' => 'create'
         ]);
     }
@@ -50,8 +58,7 @@ class ProductController
      */
     public function edit(Product $product)
     {
-        return view('merchant.products.detail', [
-            'formType' => 'detail',
+        return view('merchant.products.edit', [
             'product' => $product,
         ]);
     }
@@ -77,5 +84,13 @@ class ProductController
     {
         $product->delete();
         return redirect()->route('merchant.products')->with('success', 'Product deleted successfully');
+    }
+
+    public function show(Product $product)
+    {
+        return view('merchant.products.form', [
+            'product' => $product,
+            'formType' => 'detail'
+        ]);
     }
 }

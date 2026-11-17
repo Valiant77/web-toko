@@ -10,20 +10,11 @@ class AdminController
 {
     public function index()
     {
-        $latestMerchants = Merchant::with('user')->latest()->take(5)->get();
-        $latestStalls = Stall::with('merchant')->latest()->take(5)->get();
-        // dd([
-        //     'merchantCount' => Merchant::count(),
-        //     'latestMerchants' => $latestMerchants
-        // ]);
-
         return view('admin.dashboard', [
-            'merchantCount' => Merchant::count(),
-            'stallCount' => Stall::count(),
+            // 'merchantCount' => Merchant::count(),
+            // 'stallCount' => Stall::count(),
             'merchants' => Merchant::get(),
             'stalls' => Stall::with('merchant')->get(),
-            'latestMerchants' => $latestMerchants,
-            'latestStalls' => $latestStalls
         ]);
     }
 

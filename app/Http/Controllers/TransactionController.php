@@ -10,13 +10,24 @@ class TransactionController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $stall = auth()->user()->merchant->stall;
-        $transactions = $stall->transactions()->with('items.product')->whereIn('status', ['paid', 'cancelled'])->latest()->get();
-        //get all transaction just from merchant's stall AND not pending
+        $query = $stall->transactions()
+            ->with('items.product')
+            ->whereIn('status', ['paid', 'cancelled']);
 
-        return view('merchant.history', compact('transactions'));
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('id', 'like', "%{$search}%")
+                ->orWhere('status', 'like', "%{$search}%")
+                ->orWhere('total', 'like', "%{$search}%");
+            });
+        }
+        $transactions = $query->latest()->paginate(5);
+
+        return view('merchant.transactions', compact('transactions'));
     }
 
     /**

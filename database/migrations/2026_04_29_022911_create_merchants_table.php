@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name')->default('N/A');
             $table->string('phone')->default('08XXXXXXXXXX');
             $table->enum('status', ['pending', 'active', 'suspended'])->default('pending');
-            $table->boolean('is_verified');
+            $table->boolean('is_verified')->default(0);
             $table->timestamps();
         });
     }

@@ -1,0 +1,102 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    flex-direction: column;
+    padding: 30px;
+    background:#86BBD8;
+    position:relative;
+}
+
+/* Profile Card */
+.profile-card{
+    background:#daf7dc29;
+    border-radius:15px;
+    padding:30px;
+}
+.profile-picture-section{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:30px;
+}
+.profile-preview-wrapper{
+    margin-bottom:15px;
+}
+#profile-preview{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #00263d;
+}
+.upload-btn{
+    background:#00263d;;
+    color:#e8e8e8;
+    padding:10px 16px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* Form */
+.form-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap:20px;
+}
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.form-group label{
+    font-weight:600;
+}
+.form-group input{
+    padding:12px;
+    border:1px solid #333;
+    border-radius:10px;
+    background:#e8e8e8;
+    color:#00263d;
+}
+.form-group input:focus{
+    box-shadow:0 0 0 2px #00263d;
+}
+
+/* Button */
+.button-group{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:30px;
+}
+.btn-default{
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    background:#00263d;
+    color:#e8e8e8;
+    cursor:pointer;
+    margin-right:5px;
+}
+.btn-default:hover{
+    background: #29404d
+}
+.btn-danger{
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    background:#8d2525;
+    color:#e8e8e8;
+    cursor:pointer;
+    margin-right:5px;
+}
+.btn-danger:hover{
+    background: rgba(141, 37, 37, 0.75);
+}

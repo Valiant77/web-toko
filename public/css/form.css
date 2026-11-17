@@ -1,0 +1,123 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    flex-direction: column;
+    padding: 30px;
+    background:#86BBD8;
+    position:relative;
+}
+
+/* Topbar */
+.topbar{
+    width: 95vw;
+    margin:0 auto 25px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.greeting h1{
+    font-size:2rem;
+    margin-bottom:5px;
+    color: #00263d;
+}
+.greeting p{
+    color:#00263d;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+.profile img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #2d3748;
+}
+
+/* Form Card */
+.form-card{
+    background:#daf7dc29;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.3);
+}
+
+/* Grid */
+.form-grid{
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+/* Fields */
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+.form-group label{
+    margin-bottom:8px;
+    color:#00263d;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#e8e8e8;
+    color:#00263d;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    box-shadow:0 0 0 2px #00263d;
+}
+.full-width{
+    width:100%;
+}
+
+/* Buttons */
+.button-group{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:25px;
+}
+.btn-default{
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    background:#00263d;
+    color:#e8e8e8;
+    cursor:pointer;
+    margin-right:5px;
+}
+.btn-default:hover{
+    background: #29404d
+}
+.btn-danger{
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    background:#8d2525;
+    color:#e8e8e8;
+    cursor:pointer;
+    margin-right:5px;
+}
+.btn-danger:hover{
+    background: rgba(141, 37, 37, 0.75);
+}

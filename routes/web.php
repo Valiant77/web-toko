@@ -29,6 +29,10 @@ Route::prefix('dashboard')->middleware('auth')->group(function () {
         Route::get('/merchants', [AdminController::class, 'merchants'])->name('admin.merchants');
         Route::put('/merchants/{merchant}', [AdminController::class, 'updateMerchant'])->name('admin.merchants.update');
         Route::delete('/merchants/{merchant}', [AdminController::class, 'deleteMerchant'])->name('admin.merchants.delete');
+
+        Route::get('/stalls', [AdminController::class, 'stalls'])->name('admin.stalls');
+        Route::put('/stalls/{stall}', [AdminController::class, 'updateStall'])->name('admin.stalls.update');
+        Route::delete('/stalls/{stall}', [AdminController::class, 'deleteStall'])->name('admin.stalls.delete');
     });
     Route::prefix('merchant')->middleware('role:merchant')->group(function () {
         Route::get('/', [MerchantController::class, 'index'])->name('merchant');
@@ -46,12 +50,15 @@ Route::prefix('dashboard')->middleware('auth')->group(function () {
         Route::get('/products', [ProductController::class, 'index'])->name('merchant.products');
         Route::get('/products/create', [ProductController::class, 'create'])->name('merchant.products.create');
         Route::post('/products/create', [ProductController::class, 'store'])->name('merchant.products.store');
+        Route::get('/products/{product}', [ProductController::class, 'show'])->name('merchant.products.detail');
         Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->name('merchant.products.edit');
         Route::put('/products/{product}', [ProductController::class, 'update'])->name('merchant.products.update');
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('merchant.products.delete');
 
         Route::get('/cashier', [CashierController::class, 'index'])->name('merchant.cashier');
         Route::post('/cashier/{transaction}/cart/add', [CashierController::class, 'addToCart'])->name('merchant.cart.add');
+        Route::post('/cashier/{transaction}/cart/take', [CashierController::class, 'takeFromCart'])->name('merchant.cart.take');
+        Route::delete('/cashier/{transaction}/cart/remove', [CashierController::class, 'removeFromCart'])->name('merchant.cart.remove');
         Route::post('/cashier/{transaction}/checkout', [CashierController::class, 'checkout'])->name('merchant.cart.checkout');
 
         Route::get('/transactions', [TransactionController::class, 'index'])->name('merchant.transactions');

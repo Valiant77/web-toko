@@ -26,32 +26,36 @@ class UserController
 
     public function create(): View
     {
-        return view('entry', ['mode' => 'register']);
+        return view('auth.entry', ['mode' => 'register']);
     }
 
     public function login(): View
     {
-        return view('entry', ['mode' => 'login']);
+        return view('auth.entry', ['mode' => 'login']);
     }
 
     public function authenticate(LoginUserRequest $request): RedirectResponse
     {
-        $credentials = $request->only('username', 'password');
-
-        if (auth()->attempt($credentials)) {
-            return redirect()->intended('/dashboard')->with('success', 'Logged in successfully');
-
+        $credentials = $request->only('username', 'email', 'password');
+        $user = User::where('email', $request->email)->first();
+        if (!$user) {
+            return back()->withErrors(['email' => 'Surel tidak terdaftar'])->withInput();
         }
-
-        return redirect()->back()->with('error', 'Invalid credentials');    
+        if (!Hash::check($request->password, $user->password)) {
+            return back()->withErrors(['userpass' => 'Nama pengguna atau password salah'])->withInput();
+        }
+        
+        Auth::login($user);
+        $request->session()->regenerate();
+        return redirect()->intended('/dashboard')->with('success', 'Logged in successfully');
     }
 
-    public function logout(Request $request): View
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return view('entry', ['mode' => 'login']);
+        return redirect()->intended('/entry/login')->with('success', 'Logged out successfully');
     }
 
     public function store(StoreUserRequest $request): RedirectResponse

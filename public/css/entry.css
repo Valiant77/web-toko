@@ -1,0 +1,138 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background: linear-gradient(
+        0deg,
+        #daf7dc 0%,
+        #86BBD8 100%
+    );
+
+    position:relative;
+}
+
+/* Main Card */
+.fields-wrapper{
+    width:850px;
+    height:320px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#daf7dc29;
+    border-radius:8px;
+    backdrop-filter: blur(2px);
+}
+
+/* Left */
+.left-panel{
+    flex:1;
+    text-align:center;
+}
+.logo{
+    color:#00263d;
+    font-size:60px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+.switch-mode{
+    color:#00263d;
+    text-decoration:none;
+    font-size:14px;
+}
+.alert-error{
+    color:#c00000;
+    margin: 10px 0px;
+    font-size: 14px;
+}
+
+/* Divider */
+.divider{
+    width:1px;
+    height:210px;
+    background:rgba(255,255,255,.4);
+}
+
+/* Right */
+.right-panel{
+    flex:1;
+    padding-left:40px;
+}
+.right-panel h2{
+    color:#00263d;
+    font-size:20px;
+    margin-bottom:20px;
+}
+.right-panel form{
+    width:290px;
+}
+.right-panel input{
+    color:#00263d;
+    width:100%;
+    height:42px;
+    margin-bottom:18px;
+    border:none;
+    outline:none;
+    background:#e8e8e8;
+    padding:0 15px;
+    font-size:14px;
+    border-radius: 10px;
+}
+.right-panel input::placeholder{
+    color:#b0b0b0;
+}
+.right-panel p{
+    font-size: 14px;
+    color: #c00000;
+}
+
+/* Actions */
+.actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.actions a{
+    color:#cddff0;
+    text-decoration:none;
+    font-size:10px;
+    font-style:italic;
+}
+.actions button{
+    background:none;
+    border:none;
+
+    color:#00263d;
+    font-size:14px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.actions button span{
+    font-size:24px;
+}
+
+/* Footer */
+footer{
+    position:absolute;
+    right:40px;
+    bottom:25px;
+    color:#00263d;
+}
+footer a{
+    color:#00263d;
+    text-decoration:none;
+    opacity:0.8;
+}
