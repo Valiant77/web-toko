@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     * Run the seeder too so you can use it
      */
     public function run(): void
     {
@@ -24,6 +25,13 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
             'role' => 'admin',
             'password' => Hash::make('adminis123')
+        ]);
+        User::factory()->create([
+            'username' => 'falin.touden',
+            'email' => 'falintouden@eyefind.net',
+            'email_verified_at' => now(),
+            'role' => 'merchant',
+            'password' => Hash::make('PASSWORD')
         ]);
     }
 }
